@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ResearchBuddy – ผู้ช่วยทำวิจัยสำหรับบุคลากรโรงพยาบาล</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;700&family=Playfair+Display:wght@500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">+</span> ResearchBuddy
+        <small>ผู้ช่วยวิจัยโรงพยาบาล</small>
+      </div>
+      <div class="top-actions">
+        <span id="libCount" class="pill"></span>
+        <button class="ghost" id="trackBtn" hidden>เปลี่ยนหมวด</button>
+        <button class="ghost" id="aiBtn">ตั้งค่า AI</button>
+        <button class="ghost" id="resetBtn">เริ่มโครงการใหม่</button>
+      </div>
+    </header>
+    <div class="layout">
+      <nav id="steps" aria-label="ขั้นตอนการวิจัย"></nav>
+      <main id="main" tabindex="-1"></main>
+    </div>
+    <dialog id="aiDlg" class="aidlg">
+      <form method="dialog" id="aiForm">
+        <h3>เชื่อมต่อ AI ของผู้วิจัย</h3>
+        <ol class="meta aisteps">
+          <li>
+            เลือกผู้ให้บริการ แล้วกด
+            <a
+              id="aiGet"
+              href="https://aistudio.google.com/apikey"
+              target="_blank"
+              rel="noopener"
+              >รับ API Key</a
+            >
+            (Google Gemini มีโควตาใช้ฟรี)
+          </li>
+          <li>วางคีย์ในช่องด้านล่าง ระบบเดาผู้ให้บริการจากคีย์ให้เอง</li>
+          <li>กด "บันทึกและทดสอบ" ใช้เวลาไม่กี่วินาที</li>
+        </ol>
+        <label for="aiPreset">ผู้ให้บริการ</label>
+        <select id="aiPreset">
+          <option value="gemini">Google Gemini (แนะนำ มีโควตาฟรี)</option>
+          <option value="openai">OpenAI (ChatGPT)</option>
+          <option value="openrouter">OpenRouter</option>
+          <option value="groq">Groq</option>
+          <option value="custom">กำหนดเอง</option>
+        </select>
+        <label for="aiKey">API Key</label>
+        <input
+          id="aiKey"
+          type="text"
+          name="api-token"
+          class="masked"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          data-lpignore="true"
+          data-1p-ignore
+          placeholder="วางคีย์ที่นี่"
+        />
+        <label class="meta"
+          ><input type="checkbox" id="aiShow" /> แสดงคีย์</label
+        >
+        <details class="aiadv">
+          <summary>ตั้งค่าขั้นสูง (Base URL / โมเดล)</summary>
+          <label for="aiBase">Base URL (https)</label>
+          <input id="aiBase" autocomplete="off" />
+          <label for="aiModel">ชื่อโมเดล</label>
+          <input id="aiModel" autocomplete="off" />
+        </details>
+        <div class="warn">
+          คีย์จะถูกเก็บในเบราว์เซอร์เครื่องนี้เท่านั้น
+          และถูกส่งตรงไปยังผู้ให้บริการ ไม่ผ่านเซิร์ฟเวอร์ของเว็บนี้
+          ห้ามใช้เครื่องสาธารณะ และห้ามใส่ข้อมูลที่ระบุตัวผู้ป่วยในช่องต่างๆ
+        </div>
+        <div id="aiMsg" class="meta"></div>
+        <div class="row">
+          <button class="pri" type="button" id="aiSave">บันทึกและทดสอบ</button>
+          <button class="ghost" type="button" id="aiClear">ลบการตั้งค่า</button>
+          <button class="ghost" type="button" id="aiClose">ปิด</button>
+        </div>
+      </form>
+    </dialog>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
